@@ -111,7 +111,7 @@ export default function UploadZone({ onUpload }: UploadZoneProps) {
           scale: isDragging ? 1.02 : 1,
           borderColor: isDragging ? 'rgb(59, 130, 246)' : 'rgb(226, 232, 240)',
         }}
-        className={`relative border-2 border-dashed rounded-3xl p-12 text-center transition-colors ${
+        className={`relative border-2 border-dashed rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-12 text-center transition-colors ${
           isDragging
             ? 'bg-blue-50 border-blue-500'
             : 'bg-slate-50/50 border-slate-300 hover:border-blue-400 hover:bg-blue-50/50'
@@ -129,30 +129,30 @@ export default function UploadZone({ onUpload }: UploadZoneProps) {
           animate={{ y: isDragging ? -10 : 0 }}
           className="flex flex-col items-center"
         >
-          <div className={`w-20 h-20 rounded-3xl flex items-center justify-center mb-6 transition-colors ${
+          <div className={`w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 rounded-2xl sm:rounded-3xl flex items-center justify-center mb-4 sm:mb-6 transition-colors ${
             isDragging
               ? 'bg-blue-500 shadow-lg shadow-blue-500/30'
               : 'bg-gradient-to-br from-slate-200 to-slate-300'
           }`}>
-            <UploadIcon className={`w-10 h-10 ${isDragging ? 'text-white' : 'text-slate-500'}`} />
+            <UploadIcon className={`w-7 h-7 sm:w-8 sm:h-8 lg:w-10 lg:h-10 ${isDragging ? 'text-white' : 'text-slate-500'}`} />
           </div>
 
-          <h3 className="text-xl font-semibold text-slate-800 mb-2">
+          <h3 className="text-base sm:text-lg lg:text-xl font-semibold text-slate-800 mb-1 sm:mb-2">
             {isDragging ? 'Suelta los archivos aquí' : 'Arrastra y suelta tus PDFs'}
           </h3>
-          <p className="text-slate-500 mb-4">
+          <p className="text-sm sm:text-base text-slate-500 mb-2 sm:mb-4">
             o haz clic para seleccionar archivos
           </p>
-          <p className="text-sm text-slate-400">
+          <p className="text-xs sm:text-sm text-slate-400">
             Soporta archivos PDF hasta 50MB
           </p>
         </motion.div>
 
-        {/* Decorative elements */}
-        <div className="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-slate-300 rounded-tl-lg" />
-        <div className="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-slate-300 rounded-tr-lg" />
-        <div className="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-slate-300 rounded-bl-lg" />
-        <div className="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-slate-300 rounded-br-lg" />
+        {/* Decorative elements - Hidden on mobile */}
+        <div className="hidden sm:block absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-slate-300 rounded-tl-lg" />
+        <div className="hidden sm:block absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-slate-300 rounded-tr-lg" />
+        <div className="hidden sm:block absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-slate-300 rounded-bl-lg" />
+        <div className="hidden sm:block absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-slate-300 rounded-br-lg" />
       </motion.div>
 
       {/* Uploaded Files List */}

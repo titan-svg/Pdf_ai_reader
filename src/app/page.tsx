@@ -78,35 +78,36 @@ export default function Dashboard() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 rounded-3xl p-8 text-white"
+        className="relative overflow-hidden bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 text-white"
       >
         <div className="relative z-10">
-          <h2 className="text-2xl lg:text-3xl font-bold mb-2">
+          <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-2">
             Bienvenido al Sistema de Análisis IA
           </h2>
-          <p className="text-blue-100 max-w-xl mb-6">
+          <p className="text-blue-100 text-sm sm:text-base max-w-xl mb-4 sm:mb-6">
             Carga tus documentos PDF y deja que nuestra inteligencia artificial extraiga datos relevantes,
             genere resúmenes y cree reportes automatizados.
           </p>
           <Link
             href="/upload"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-white text-blue-600 rounded-xl font-semibold hover:bg-blue-50 transition-colors shadow-lg shadow-blue-900/30"
+            className="inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-white text-blue-600 rounded-lg sm:rounded-xl font-semibold text-sm sm:text-base hover:bg-blue-50 transition-colors shadow-lg shadow-blue-900/30"
           >
-            <PlusIcon className="w-5 h-5" />
-            Subir nuevo documento
+            <PlusIcon className="w-4 h-4 sm:w-5 sm:h-5" />
+            <span className="hidden xs:inline">Subir nuevo documento</span>
+            <span className="xs:hidden">Subir PDF</span>
           </Link>
         </div>
         {/* Decorative elements */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/30 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-        <div className="absolute bottom-0 left-1/2 w-48 h-48 bg-indigo-500/30 rounded-full blur-3xl translate-y-1/2" />
-        <div className="absolute top-8 right-8 opacity-20">
-          <SparklesIcon className="w-32 h-32" />
+        <div className="absolute top-0 right-0 w-32 sm:w-64 h-32 sm:h-64 bg-blue-500/30 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute bottom-0 left-1/2 w-24 sm:w-48 h-24 sm:h-48 bg-indigo-500/30 rounded-full blur-3xl translate-y-1/2" />
+        <div className="absolute top-4 sm:top-8 right-4 sm:right-8 opacity-20">
+          <SparklesIcon className="w-16 sm:w-24 lg:w-32 h-16 sm:h-24 lg:h-32" />
         </div>
       </motion.div>
 
       {/* Stats Grid */}
       {stats && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3 sm:gap-4">
           <StatsCard
             title="Total Documentos"
             value={stats.totalDocuments}
@@ -186,7 +187,7 @@ export default function Dashboard() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4 }}
-        className="grid grid-cols-1 md:grid-cols-3 gap-4"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"
       >
         <Link
           href="/upload"
